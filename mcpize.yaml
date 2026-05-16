@@ -1,0 +1,15 @@
+version: 1
+name: humanizer-mcp
+description: AI text humanizer MCP — remove AI patterns, rewrite for platforms, detect AI tells
+runtime: typescript
+entry: server.js
+build:
+  install: npm install
+startCommand:
+  type: http
+  command: node server.js
+  port: 8080
+  healthCheck: /health
+secrets:
+  - name: GROQ_API_KEY
+    required: true

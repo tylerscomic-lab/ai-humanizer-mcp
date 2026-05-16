@@ -1,0 +1,13 @@
+{
+  "name": "humanizer-mcp",
+  "version": "1.0.0",
+  "description": "AI text humanizer MCP — remove AI patterns, rewrite for platforms, detect AI tells",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "groq-sdk": "^1.2.0",
+    "zod": "^4.4.3"
+  }
+}
