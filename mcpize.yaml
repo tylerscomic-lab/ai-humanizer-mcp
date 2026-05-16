@@ -1,5 +1,5 @@
 version: 1
-name: humanizer-mcp
+name: ai-humanizer-mcp
 description: AI text humanizer MCP — remove AI patterns, rewrite for platforms, detect AI tells
 runtime: typescript
 entry: server.js
