@@ -1,8 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import Groq from 'groq-sdk';
-import http from 'http';
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const MODEL = 'llama-3.3-70b-versatile';
@@ -124,16 +123,5 @@ Rewrite it to feel completely native to ${platform}. Output ONLY the rewritten c
   return { content: [{ type: 'text', text: result }] };
 });
 
-const PORT = process.env.PORT || 8080;
-const httpServer = http.createServer(async (req, res) => {
-  if (req.url === '/health') { res.writeHead(200); res.end('ok'); return; }
-  if (req.url === '/' || req.url?.startsWith('/mcp')) {
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-    res.on('close', () => transport.close());
-    await server.connect(transport);
-    await transport.handleRequest(req, res);
-    return;
-  }
-  res.writeHead(404); res.end();
-});
-httpServer.listen(PORT, () => console.log(`AI Humanizer MCP running on port ${PORT}`));
+const transport = new StdioServerTransport();
+await server.connect(transport);
